@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #757575;
+    font-family: 'Courier New', Courier, monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- PARTE 1: DECLARAÇÃO EM CIMA --- */
+.declaration-section {
+    width: 100%;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #939292;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+}
+
+.declaration-card {
+    max-width: 700px;
+    text-align: center;
+    background-color: #fffdf9;
+    border: 2px dashed #ffb3b3;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.declaration-card h1 {
+    color: #d9534f;
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.declaration-card p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* --- PARTE 2: QUADRO ESPALHADO EM BAIXO --- */
+.board-section {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    min-height: 700px;
+    padding: 40px;
+    overflow: hidden;
+}
+
+/* Fios de Lã Vermelha Conectores */
+.wool-thread {
+    position: absolute;
+    height: 3px;
+    background-color: #cc292b;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 
+                0 0 2px rgba(204, 41, 43, 0.6); 
+    z-index: 2;
+    transform-origin: left center;
+}
+
+/* Posicionamento dos fios */
+.thread-1 {
+    top: 15%;
+    left: 18%;
+    width: 35%;
+    transform: rotate(26deg);
+}
+
+.thread-2 {
+    top: 20%;
+    right: 18%;
+    width: 35%;
+    transform: rotate(152deg);
+    transform-origin: right center;
+}
+
+.thread-3 {
+    bottom: 23%;
+    left: 20%;
+    width: 35%;
+    transform: rotate(-24deg);
+}
+
+.thread-4 {
+    bottom: 20%;
+    right: 21%;
+    width: 35%;
+    transform: rotate(-155deg);
+    transform-origin: right center;
+}
+
+/* Fotos Polaroide com Borda Luminosa */
+.item {
+    position: absolute;
+    padding: 12px 12px 25px 12px;
+    background-color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    
+    /* Efeito de Brilho Luminoso (Neon Vermelho/Rosa) */
+    box-shadow: 0 0 10px rgba(255, 107, 129, 0.6), 
+                0 0 20px rgba(255, 107, 129, 0.4), 
+                0 10px 20px rgba(0, 0, 0, 0.15);
+                
+    z-index: 3;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Intensifica o brilho ao passar o mouse */
+.item:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 0 0 15px rgba(255, 107, 129, 0.9), 
+                0 0 30px rgba(255, 107, 129, 0.7), 
+                0 10px 25px rgba(0, 0, 0, 0.2);
+    z-index: 5;
+}
+
+.item img {
+    width: 180px;
+    height: 140px;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+/* Tachinhas vermelhas */
+.pin {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background-color: #cc292b;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+/* Posições das fotos */
+.photo-1 { top: 10%; left: 8%; transform: rotate(-8deg); }
+.photo-2 { top: 15%; right: 8%; transform: rotate(7deg); }
+.photo-3 { bottom: 15%; left: 10%; transform: rotate(5deg); }
+.photo-4 { bottom: 10%; right: 12%; transform: rotate(-6deg); }
+
+/* --- LISTA EM FORMATO DE PRESENTE --- */
+.gift-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 360px;
+    background-color: #fff0f5;
+    border: 3px solid #ff6b81;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    z-index: 4;
+    overflow: hidden;
+}
+
+/* Fitas do Presente */
+.gift-ribbon-v {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 100%;
+    background-color: #6f6f6f;
+    opacity: 0.2;
+    z-index: 1;
+}
+
+.gift-ribbon-h {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-color: #6f6f6f;
+    opacity: 0.2;
+    z-index: 1;
+}
+
+.gift-bow {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-top: -20px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Conteúdo interno */
+.gift-content {
+    position: relative;
+    z-index: 2;
+}
+
+.gift-content h2 {
+    font-size: 1.1rem;
+    color: #d9534f;
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.gift-content ul {
+    list-style-type: none;
+}
+
+.gift-content li {
+    font-size: 0.95rem;
+    color: #444;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    border-bottom: 1px dashed #ffd3d3;
+    padding-bottom: 5px;
+}
+
+/* Ajustes para celular */
+@media (max-width: 768px) {
+    .board-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        height: auto;
+        min-height: unset;
+    }
+    
+    .item, .gift-box {
+        position: static;
+        transform: none !important;
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .wool-thread { display: none; } 
+}
